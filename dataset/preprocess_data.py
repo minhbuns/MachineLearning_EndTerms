@@ -89,16 +89,7 @@ def _mixed():
         ('categorical', OneHotEncoder(handle_unknown='ignore', sparse_output=False), CATEGORICAL_COLS),
     ], sparse_threshold=0.0)
 
-
-def get_full_binary_pipeline():
-    return Pipeline([('preprocessor', _binary())])
-
-
-def get_full_discrete_pipeline():
-    return Pipeline([('preprocessor', _discrete())])
-
-
-def get_mixed_pipeline():
+def get_dataset_pipeline():
     return Pipeline([('preprocessor', _mixed())])
 
 
