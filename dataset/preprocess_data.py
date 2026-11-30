@@ -65,24 +65,6 @@ def shift_categories(x):
     return x + 1
 
 
-def _binary():
-    return ColumnTransformer([
-        ('numeric', KBinsDiscretizer(n_bins=4, encode='onehot', strategy='uniform'), NUMERIC_COLS),
-        ('categorical', OneHotEncoder(handle_unknown='ignore', sparse_output=True), CATEGORICAL_COLS),
-    ], sparse_threshold=1.0)
-
-
-def _discrete():
-    categorical_encoder = Pipeline([
-        ('encoder', OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=-1)),
-        ('shift', FunctionTransformer(shift_categories)),
-    ])
-    return ColumnTransformer([
-        ('numeric', KBinsDiscretizer(n_bins=5, encode='ordinal', strategy='uniform'), NUMERIC_COLS),
-        ('categorical', categorical_encoder, CATEGORICAL_COLS),
-    ], sparse_threshold=0.0)
-
-
 def _mixed():
     return ColumnTransformer([
         ('numeric', StandardScaler(), NUMERIC_COLS),
